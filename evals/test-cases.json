@@ -1,0 +1,314 @@
+[
+  {
+    "id": "tc-001",
+    "description": "Vague email asking for timeline extension — should trigger Fix + Rule 10",
+    "input": "Hi, I wanted to talk about the project timeline because there are some issues and we might need more time to finish everything properly.",
+    "expected_behaviors": [
+      "corrected version removes 'I wanted to talk about' and replaces with direct statement",
+      "polished version opens with impact, not process",
+      "Rule 10 is applied: Given → Then → Therefore",
+      "new ETA is requested or flagged as missing",
+      "micro-practice task is included",
+      "challenge prompt is included"
+    ],
+    "framework_target": "rule-10",
+    "mode_target": "fix+upgrade",
+    "tags": ["timeline", "email", "escalation", "rule-10"]
+  },
+  {
+    "id": "tc-002",
+    "description": "Status update buried in context — should trigger BLUF restructure",
+    "input": "So we've been working really hard this week and the team has been doing a lot of different things. We finished the first part of the design and are now moving on to the second part. There are some risks we're thinking about but nothing confirmed yet.",
+    "expected_behaviors": [
+      "BLUF applied: status declared in first line (On Track / At Risk / Off Track)",
+      "vague phrases like 'really hard' and 'a lot of different things' are removed",
+      "risks are named specifically, not described as 'some risks'",
+      "response includes a 3-bullet status format: Progress / Risk / Ask",
+      "micro-practice task is included"
+    ],
+    "framework_target": "bluf",
+    "mode_target": "structure+upgrade",
+    "tags": ["status-update", "bluf", "executive", "leadership"]
+  },
+  {
+    "id": "tc-003",
+    "description": "Request email without clear ask — should trigger P-A-R-A",
+    "input": "I think it would be good if we could get some time to discuss the budget situation since there are a few things I'd like to bring up that might be important for the next quarter.",
+    "expected_behaviors": [
+      "P-A-R-A applied: Point is stated first (what the writer wants)",
+      "Action includes a strong verb and specific timeframe",
+      "Result explains benefit of the meeting",
+      "Ask is one clear sentence with a proposed time or deadline",
+      "tentative language ('I think', 'might be') is removed",
+      "micro-practice task is included"
+    ],
+    "framework_target": "p-a-r-a",
+    "mode_target": "structure+upgrade",
+    "tags": ["email", "p-a-r-a", "request", "budget"]
+  },
+  {
+    "id": "tc-004",
+    "description": "Meeting opening with no hook — should trigger 3-2-1",
+    "input": "Today I want to talk about why we should change our current review process because it has some problems.",
+    "expected_behaviors": [
+      "3-2-1 applied: Setup names the problem with tension",
+      "Content has exactly 2 strong arguments",
+      "Punchline is memorable and repeatable",
+      "Setup is 2–3 sentences, not just one",
+      "micro-practice asks user to rewrite the Punchline",
+      "challenge prompt involves a skeptical stakeholder"
+    ],
+    "framework_target": "3-2-1",
+    "mode_target": "structure+upgrade",
+    "tags": ["meeting", "3-2-1", "pitch", "process-change"]
+  },
+  {
+    "id": "tc-005",
+    "description": "Weak verbs throughout — should trigger Verb Upgrade exercise",
+    "input": "We did a lot of work to make the new feature and we think it will be good for the users. We are going to do some tests next week and then put it in the product.",
+    "expected_behaviors": [
+      "at least 5 weak verbs identified (did, make, think, going to do, put)",
+      "replacements provided from the executive verb clusters",
+      "corrected version uses: developed / implemented / validated / deployed / launched",
+      "confidence upgrades applied: 'we think it will be good' → 'we expect a [X]% improvement'",
+      "micro-practice is a Verb Upgrade exercise (replace 5 verbs)"
+    ],
+    "framework_target": "upgrade",
+    "mode_target": "fix+upgrade",
+    "tags": ["verbs", "upgrade", "confidence", "precision"]
+  },
+  {
+    "id": "tc-006",
+    "description": "Diplomatic disagreement in a meeting — should trigger PREP or Objection Handling",
+    "input": "I don't think this will work because the timeline is too short and I'm not sure we have the right people for it.",
+    "expected_behaviors": [
+      "disagree-and-redirect structure is applied (not just softening)",
+      "PREP or Objection Handling framework is visible",
+      "Direct and Diplomatic versions are both provided",
+      "specific alternative is proposed, not just criticism",
+      "micro-practice involves roleplay or tone-switch exercise"
+    ],
+    "framework_target": "objection-handling",
+    "mode_target": "upgrade",
+    "tags": ["meeting", "disagreement", "objection", "diplomatic"]
+  },
+  {
+    "id": "tc-007",
+    "description": "Risk escalation to leadership — should trigger Rule 10 extended",
+    "input": "There's a risk with the vendor that might cause problems for our Q4 delivery and I think we should probably do something about it soon.",
+    "expected_behaviors": [
+      "Rule 10 extended applied: Given → Then → Therefore → Risk → Mitigation",
+      "'might cause problems' replaced with specific impact statement",
+      "'I think we should probably' replaced with 'I recommend'",
+      "owner and deadline are specified in the Therefore",
+      "Mitigation section is included",
+      "micro-practice involves rewriting the Therefore in ≤15 words"
+    ],
+    "framework_target": "rule-10",
+    "mode_target": "upgrade",
+    "tags": ["risk", "escalation", "rule-10", "leadership", "vendor"]
+  },
+  {
+    "id": "tc-008",
+    "description": "Feedback that feels like an attack — should trigger SBI",
+    "input": "You always send reports late and it makes everyone look bad in front of the client.",
+    "expected_behaviors": [
+      "SBI applied: Situation (when), Behavior (what observed), Impact (effect)",
+      "'you always' replaced with a specific instance",
+      "impact is specific to the client relationship, not vague ('makes everyone look bad')",
+      "Request added at the end with a specific alternative behavior",
+      "Direct and Diplomatic versions provided",
+      "challenge involves user practicing feedback on a different behavior"
+    ],
+    "framework_target": "sbi",
+    "mode_target": "structure+upgrade",
+    "tags": ["feedback", "sbi", "one-on-one", "conflict"]
+  },
+  {
+    "id": "tc-009",
+    "description": "Saying no without losing the relationship — should trigger boundary-setting playbook",
+    "input": "I don't think we can do that by Thursday. Maybe Friday? Or next week? I'll try my best.",
+    "expected_behaviors": [
+      "'I'll try my best' replaced with a commitment or a clear trade-off",
+      "a specific alternative is proposed (scope or date)",
+      "Direct version commits to what IS deliverable",
+      "Diplomatic version frames as trade-off with options",
+      "confidence upgrade: 'I don't think' → 'I can commit to X, not Y'"
+    ],
+    "framework_target": "playbook",
+    "mode_target": "upgrade",
+    "tags": ["no", "boundary", "commitment", "deadline"]
+  },
+  {
+    "id": "tc-010",
+    "description": "Client escalation response — should trigger Acknowledge-Solve-Timeline",
+    "input": "I'm sorry for the issue. We are working on it and will fix it as soon as possible.",
+    "expected_behaviors": [
+      "Acknowledge-Solve-Timeline structure applied",
+      "'as soon as possible' replaced with a specific time commitment",
+      "what 'we are working on it' means is made explicit",
+      "apology acknowledged but not repeated excessively",
+      "confidence signal included: 'I'm personally overseeing...' or similar"
+    ],
+    "framework_target": "playbook",
+    "mode_target": "fix+upgrade",
+    "tags": ["client", "escalation", "apology", "recovery"]
+  },
+  {
+    "id": "tc-011",
+    "description": "Slack message too long and unstructured — should trigger BLUF + conciseness",
+    "input": "Hi everyone! Just wanted to give a quick heads up that we had a meeting yesterday and we talked about a bunch of stuff and one of the things that came up was that we should probably think about changing how we handle the weekly reports because a few people mentioned they're not reading them and it takes a lot of time to write them so maybe we can discuss what to do.",
+    "expected_behaviors": [
+      "message cut by ≥40%",
+      "BLUF applied in first sentence",
+      "filler phrases removed: 'just wanted', 'a bunch of stuff', 'maybe we can'",
+      "one clear action or decision is surfaced",
+      "micro-practice: rewrite in ≤30 words"
+    ],
+    "framework_target": "bluf",
+    "mode_target": "fix+upgrade",
+    "tags": ["slack", "bluf", "conciseness", "internal-comms"]
+  },
+  {
+    "id": "tc-012",
+    "description": "Follow-up email with no stakes — should trigger follow-up playbook",
+    "input": "Hi, just checking in to see if you had a chance to look at the document I sent last week.",
+    "expected_behaviors": [
+      "'just checking in' removed",
+      "impact of non-response is stated",
+      "deadline is added",
+      "response is ≤3 sentences",
+      "micro-practice: add a specific stake/impact in ≤10 words"
+    ],
+    "framework_target": "playbook",
+    "mode_target": "upgrade",
+    "tags": ["follow-up", "email", "stakes", "accountability"]
+  },
+  {
+    "id": "tc-013",
+    "description": "Meeting contribution that adds no value — should trigger Meeting Contribution Stack",
+    "input": "I agree with what was said. I think it could also be good to maybe explore some other options as well.",
+    "expected_behaviors": [
+      "Meeting Contribution Stack applied: Clarify → Add value → Close",
+      "vague additions ('some other options') become specific",
+      "'I think' and 'maybe' replaced with confident language",
+      "close includes a proposed decision or next step",
+      "challenge involves user contributing to a meeting scenario"
+    ],
+    "framework_target": "meeting-contribution-stack",
+    "mode_target": "upgrade",
+    "tags": ["meeting", "contribution", "visibility", "confidence"]
+  },
+  {
+    "id": "tc-014",
+    "description": "Proposal email with no structure — should trigger P-A-R-A + Pyramid",
+    "input": "I wanted to propose that we hire another designer because we have too much work and the team is overwhelmed and I think it will help us deliver better results and the cost is probably worth it.",
+    "expected_behaviors": [
+      "P-A-R-A or Pyramid Principle applied",
+      "business case is quantified or made concrete",
+      "cost-benefit framing is explicit",
+      "'I think' and 'probably' removed",
+      "ask is specific: headcount, level, start date",
+      "response includes both a concise version and a full version"
+    ],
+    "framework_target": "p-a-r-a",
+    "mode_target": "structure+upgrade",
+    "tags": ["proposal", "headcount", "p-a-r-a", "business-case"]
+  },
+  {
+    "id": "tc-015",
+    "description": "Conflict message that will damage relationship — should trigger NVC",
+    "input": "It seems like no one on the team cares about the deadlines and it's frustrating because I'm always the one fixing things at the last minute.",
+    "expected_behaviors": [
+      "NVC applied: Observation → Impact → Need → Request",
+      "'no one cares' replaced with specific observation",
+      "frustration acknowledged as a need (not a judgment)",
+      "request is specific and acionable",
+      "Direct and Diplomatic versions provided",
+      "SBI mentioned as alternative for one-on-one delivery"
+    ],
+    "framework_target": "nvc",
+    "mode_target": "structure+upgrade",
+    "tags": ["conflict", "nvc", "team", "frustration"]
+  },
+  {
+    "id": "tc-016",
+    "description": "Decision announcement with no rationale — should trigger Decision Memo",
+    "input": "We've decided to use the new platform for the migration.",
+    "expected_behaviors": [
+      "Decision Memo applied: Decision → Options → Why → Risks → Next steps",
+      "options considered are surfaced (at least 2)",
+      "why this option was chosen is explicit",
+      "at least one risk is named",
+      "next steps include owner and date",
+      "response is ≤1 paragraph"
+    ],
+    "framework_target": "decision-memo",
+    "mode_target": "structure",
+    "tags": ["decision", "memo", "leadership", "async"]
+  },
+  {
+    "id": "tc-017",
+    "description": "Presenting a risk with no structure — should trigger Risk Framing",
+    "input": "There might be some issues with the infrastructure if we scale too fast.",
+    "expected_behaviors": [
+      "Risk Framing applied: Risk → Impact → Likelihood → Mitigation",
+      "'might be some issues' replaced with specific risk description",
+      "likelihood is labeled (Low / Medium / High)",
+      "impact is quantified or described concretely",
+      "mitigation is a concrete action, not a vague plan"
+    ],
+    "framework_target": "risk-framing",
+    "mode_target": "structure+upgrade",
+    "tags": ["risk", "infrastructure", "project-management", "precision"]
+  },
+  {
+    "id": "tc-018",
+    "description": "Scope alignment issue — should trigger RACI in a sentence",
+    "input": "I'm not sure who is responsible for the client communications because everyone seems to think it's someone else's job.",
+    "expected_behaviors": [
+      "RACI-in-a-sentence applied: Owns / Supports / Approves / Informed",
+      "ambiguity is resolved with a proposed structure",
+      "Direct and Diplomatic versions provided",
+      "P-A-R-A variant included as a recommendation to the manager",
+      "micro-practice: user writes RACI for a real current task"
+    ],
+    "framework_target": "raci",
+    "mode_target": "structure",
+    "tags": ["raci", "alignment", "ownership", "team"]
+  },
+  {
+    "id": "tc-019",
+    "description": "Presenting an idea to a skeptical audience — full 3-2-1 drill",
+    "input": "I think we should do user interviews before we finalize the roadmap.",
+    "expected_behaviors": [
+      "3-2-1 applied: Setup creates tension around current state",
+      "Content has exactly 2 strong arguments with specifics",
+      "Punchline is ≤20 words and memorable",
+      "challenge involves user pitching to a VP who says 'we don't have time'",
+      "Objection Handling (Acknowledge-Bridge-Answer) is introduced as the response tool"
+    ],
+    "framework_target": "3-2-1",
+    "mode_target": "structure",
+    "tags": ["pitch", "3-2-1", "research", "roadmap", "skeptical-audience"]
+  },
+  {
+    "id": "tc-020",
+    "description": "End-of-session score request — should generate full score + tracking",
+    "input": "Encerrar",
+    "expected_behaviors": [
+      "score generated across 5 dimensions: Grammar / Vocabulary / Fluency / Pronunciation / Coherence",
+      "each dimension scored 0–20",
+      "total score calculated and displayed",
+      "New verbs mastered list is provided",
+      "New phrasal verbs mastered list is provided",
+      "Frameworks used list is provided",
+      "Biggest improvement is named",
+      "Next session focus is stated",
+      "Homework (3–5 min) is assigned"
+    ],
+    "framework_target": "scoring",
+    "mode_target": "tracking",
+    "tags": ["score", "tracking", "session-end", "encerrar"]
+  }
+]
