@@ -1,4 +1,4 @@
-# Straight to the Point — Workplace English Coach
+# Straight to the Point: Workplace English Coach
 
 > **An AI skill for senior professionals who communicate in English as a second language and need to operate at executive level from day one.**
 
